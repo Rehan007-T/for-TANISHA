@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Tanisha ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Three.js for real-time 3D floating hearts, crystalline gems & stardust nebula -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Tone.js for romantic electric-piano melody & interactive chimes -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg-1:#0b040a;
+  --bg-2:#1d0819;
+  --bg-3:#2f0c24;
+  --crimson:#ff3e7f;
+  --rose:#f7a1b5;
+  --champagne:#f8d58c;
+  --velvet:#3a122e;
+  --ink:#fff5f7;
+  --muted:#f1ccd6;
+  --script:'Great Vibes',cursive;
+  --serif:'Playfair Display',serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+body{
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  font:300 15.5px/1.72 'Poppins',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255,62,127,.22), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(248,213,140,.14), transparent 50%),
+    linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+  perspective:1200px;
+}
+
+/* Animated ambient aurora glow layers */
+.aurora{
+  position:fixed;
+  inset:-20%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(255,62,127,.16), transparent 55%),
+    radial-gradient(ellipse at 70% 60%, rgba(248,213,140,.10), transparent 52%);
+  filter:blur(42px);
+  animation:auroraShift 14s ease-in-out infinite alternate;
+}
+@keyframes auroraShift{
+  0%{transform:translate3d(-3%,-2%,0) scale(1)}
+  100%{transform:translate3d(4%,3%,0) scale(1.1)}
+}
+
+/* Subtle tactile 3D velvet/film grain texture overlay */
+.grain{
+  position:fixed;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:.065;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Three.js WebGL 3D Canvas */
+#scene3d{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+
+/* Top story progress dots & moon crest */
+.topbar{
+  position:fixed;
+  top:calc(14px + env(safe-area-inset-top,0px));
+  left:18px;
+  right:18px;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  pointer-events:none;
+}
+.crest{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:.9rem;
+  color:var(--champagne);
+  text-shadow:0 0 18px rgba(248,213,140,.55);
+}
+.dots{
+  display:flex;
+  gap:7px;
+  align-items:center;
+}
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:99px;
+  background:rgba(255,255,255,.22);
+  transition:all .5s cubic-bezier(.22,1,.36,1);
+}
+.dot.active{
+  width:24px;
+  background:linear-gradient(90deg,var(--champagne),var(--crimson));
+  box-shadow:0 0 12px rgba(255,62,127,.8);
+}
+
+#mute{
+  pointer-events:auto;
+  margin:0;
+  width:42px;
+  height:42px;
+  padding:0;
+  border-radius:50%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  font-size:1.05rem;
+}
+
+/* Scene containers with 3D depth transition */
+.scene{
+  position:fixed;
+  inset:0;
+  z-index:4;
+  display:flex;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:74px 22px 36px;
+  opacity:0;
+  visibility:hidden;
+  filter:blur(14px);
+  transform:translate3d(0,18px,-120px) scale(.94);
+  transition:opacity .95s ease, filter .95s ease, transform 1s cubic-bezier(.22,1,.36,1), visibility .95s;
+}
+.scene.on{
+  opacity:1;
+  visibility:visible;
+  filter:none;
+  transform:translate3d(0,0,0) scale(1);
+}
+.in{
+  margin:auto;
+  width:100%;
+  max-width:400px;
+  text-align:center;
+}
+
+/* Typography */
+h1,h2{
+  font-family:var(--script);
+  font-weight:400;
+  line-height:1.18;
+  background:linear-gradient(110deg,#fff6f8 10%,var(--champagne) 48%,var(--rose) 85%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 4px 22px rgba(255,62,127,.45));
+}
+h1{font-size:3.25rem;margin-bottom:10px}
+h2{font-size:2.45rem;margin-bottom:14px}
+.flirt-tag{
+  display:inline-block;
+  padding:5px 14px;
+  margin-bottom:16px;
+  border-radius:99px;
+  font-size:.76rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--champagne);
+  background:rgba(248,213,140,.1);
+  border:1px solid rgba(248,213,140,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+}
+.accent{
+  color:var(--champagne);
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:600;
+}
+.app-pill{
+  display:inline-block;
+  padding:1px 9px;
+  border-radius:99px;
+  background:linear-gradient(120deg,rgba(255,62,127,.28),rgba(248,213,140,.22));
+  border:1px solid rgba(248,213,140,.42);
+  color:#ffe7b3;
+  font-weight:500;
+  font-size:.92em;
+  box-shadow:0 0 14px rgba(255,62,127,.28);
+}
+
+/* 3D Embossed Glassmorphic Texture Panels */
+.glass3d{
+  position:relative;
+  background:linear-gradient(145deg, rgba(64,20,52,.72), rgba(24,8,22,.84));
+  border:1px solid rgba(255,215,225,.24);
+  border-top-color:rgba(248,213,140,.45);
+  border-left-color:rgba(255,190,210,.32);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:
+    0 24px 54px rgba(0,0,0,.62),
+    0 6px 18px rgba(255,62,127,.18),
+    inset 0 1px 1px rgba(255,255,255,.22),
+    inset 0 -10px 24px rgba(10,2,8,.45);
+  transform-style:preserve-3d;
+}
+
+/* Glossy 3D Buttons with Light Sweep */
+button{
+  position:relative;
+  overflow:hidden;
+  font:500 .98rem 'Poppins',sans-serif;
+  color:#2b0618;
+  background:linear-gradient(105deg,#ffe29e 0%,#f8b195 45%,#ff528e 100%);
+  border:0;
+  border-radius:99px;
+  padding:14px 30px;
+  margin-top:24px;
+  cursor:pointer;
+  box-shadow:
+    0 12px 30px rgba(255,62,127,.42),
+    0 2px 0 rgba(255,255,255,.45) inset,
+    0 -3px 8px rgba(138,14,62,.35) inset;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+button::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-25deg);
+  transition:left .75s ease;
+}
+button:hover::after{left:140%}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 36px rgba(255,62,127,.55), 0 2px 0 rgba(255,255,255,.55) inset;
+}
+button:active{transform:scale(.95)}
+button:focus-visible,#stack:focus-visible{outline:2px solid var(--champagne);outline-offset:4px}
+
+.ghost{
+  background:rgba(255,255,255,.08);
+  color:var(--ink);
+  border:1px solid rgba(248,213,140,.42);
+  box-shadow:0 8px 24px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.ghost:hover{background:rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(255,62,127,.25)}
+
+/* Scene 1: Floating 3D Crystal Heart Orb */
+.orb-wrap{
+  position:relative;
+  width:136px;
+  height:136px;
+  margin:0 auto 22px;
+  display:grid;
+  place-items:center;
+}
+.orb-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:1.5px solid rgba(248,213,140,.45);
+  box-shadow:0 0 25px rgba(255,62,127,.35), inset 0 0 18px rgba(248,213,140,.2);
+  animation:orbitSpin 7s linear infinite;
+}
+.orb-ring:nth-child(2){
+  inset:10px;
+  border-color:rgba(255,62,127,.55);
+  animation-direction:reverse;
+  animation-duration:5s;
+}
+@keyframes orbitSpin{
+  0%{transform:rotateX(62deg) rotateZ(0deg)}
+  100%{transform:rotateX(62deg) rotateZ(360deg)}
+}
+.pulse{
+  font-size:4.2rem;
+  background:linear-gradient(180deg,#ff8fb7 0%,#ff2a6d 65%,#9e0b3f 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 28px rgba(255,42,109,.85));
+  animation:beat 1.45s infinite;
+}
+@keyframes beat{
+  15%{transform:scale(1.2)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.12)}
+  60%{transform:scale(1)}
+}
+
+/* Scene 2: Staggered flirty reveal lines */
+.flirt-card{
+  border-radius:24px;
+  padding:26px 22px 24px;
+}
+.line{
+  opacity:0;
+  transform:translateY(18px) scale(.98);
+  transition:1.15s cubic-bezier(.22,1,.36,1);
+  margin-bottom:17px;
+}
+.line:last-of-type{margin-bottom:4px}
+.line.show{opacity:1;transform:none}
+.late{opacity:0;pointer-events:none;transition:.8s ease}
+.late.show{opacity:1;pointer-events:auto}
+
+/* Scene 3: 3D Tilt Romantic Polaroid Stack */
+.stack-meta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:12px;
+  font-size:.82rem;
+  color:var(--champagne);
+}
+#stack{
+  position:relative;
+  height:min(430px,56dvh);
+  min-height:345px;
+  cursor:pointer;
+  touch-action:pan-y;
+  user-select:none;
+  perspective:1000px;
+}
+.card{
+  position:absolute;
+  inset:0 12px;
+  border-radius:18px;
+  padding:13px 13px 14px;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(160deg,rgba(56,18,46,.92),rgba(25,7,22,.96));
+  border:1px solid rgba(255,214,225,.28);
+  border-top-color:rgba(248,213,140,.55);
+  box-shadow:
+    0 22px 46px rgba(0,0,0,.62),
+    inset 0 1px 1px rgba(255,255,255,.25);
+  transform:rotate(var(--r)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .55s ease;
+  transform-style:preserve-3d;
+  overflow:hidden;
+}
+.card.tilting{transition:transform .08s linear, opacity .55s ease}
+/* Moving 3D specular sheen across polaroid surface */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,20%), rgba(255,240,220,.26), transparent 58%);
+  opacity:.75;
+}
+.card.gone{
+  opacity:0;
+  pointer-events:none;
+  transform:translate3d(var(--x,-135%),-24px,40px) rotate(var(--rot,-22deg));
+}
+.photo{
+  position:relative;
+  flex:1;
+  min-height:0;
+  border-radius:11px;
+  overflow:hidden;
+  border:1px solid rgba(248,213,140,.28);
+  box-shadow:inset 0 0 28px rgba(0,0,0,.45);
+  background:#1c0819;
+}
+.photo svg{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+.photo img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:2;
+  pointer-events:none;
+}
+.photo-badge{
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  z-index:3;
+  padding:3px 10px;
+  border-radius:99px;
+  font-size:.7rem;
+  font-weight:500;
+  color:#fff4e8;
+  background:rgba(18,5,16,.62);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(248,213,140,.35);
+}
+.card p{
+  font-size:.89rem;
+  line-height:1.52;
+  padding:12px 4px 2px;
+  color:#fff2f5;
+  transform:translateZ(18px);
+}
+.hint{font-size:.82rem;color:var(--rose);margin-top:14px;opacity:.92}
+
+/* Scene 4: 3D Velvet Envelope & Embossed Wax Seal */
+#env{
+  display:block;
+  position:relative;
+  width:270px;
+  height:178px;
+  margin:8px auto 0;
+  padding:0;
+  border-radius:14px;
+  background:linear-gradient(155deg,#7d1945 0%,#490d2a 55%,#2b071a 100%);
+  border:1px solid rgba(248,213,140,.45);
+  box-shadow:
+    0 24px 50px rgba(0,0,0,.65),
+    0 0 36px rgba(255,62,127,.28),
+    inset 0 1px 1px rgba(255,235,205,.35);
+  perspective:800px;
+  animation:float3d 3.4s ease-in-out infinite;
+  overflow:visible;
+}
+#env::after{display:none}
+#env[hidden]{display:none}
+#env .pocket{
+  display:block;
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  background:
+    linear-gradient(32deg, rgba(255,214,150,.12) 48%, transparent 50%),
+    linear-gradient(148deg, rgba(255,214,150,.12) 48%, transparent 50%);
+  pointer-events:none;
+}
+#env i{
+  position:absolute;
+  inset:0 0 42% 0;
+  border-radius:14px 14px 0 0;
+  background:linear-gradient(180deg,#a6265d,#6d133c);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform .95s cubic-bezier(.22,1,.36,1);
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));
+}
+#env b{
+  position:absolute;
+  left:calc(50% - 28px);
+  top:72px;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 30%, #ffe6a3 0%, #d4943a 42%, #8c4d14 100%);
+  color:#420a21;
+  font-size:1.55rem;
+  line-height:56px;
+  box-shadow:
+    0 6px 18px rgba(0,0,0,.55),
+    inset 0 2px 4px rgba(255,255,255,.65),
+    inset 0 -3px 6px rgba(92,38,4,.75);
+  transition:transform .5s ease, opacity .4s ease;
+}
+#env.open i{transform:rotateX(180deg)}
+#env.open b{transform:scale(0) rotate(90deg);opacity:0}
+@keyframes float3d{
+  0%,100%{transform:translateY(0) rotateX(6deg) rotateY(-4deg)}
+  50%{transform:translateY(-12px) rotateX(-4deg) rotateY(4deg)}
+}
+
+/* Textured Romantic Letter */
+.letter{
+  border-radius:22px;
+  padding:26px 22px;
+  text-align:left;
+  background:
+    radial-gradient(circle at top right, rgba(248,213,140,.12), transparent 55%),
+    linear-gradient(155deg, rgba(54,15,44,.84), rgba(22,6,20,.92));
+}
+.letter h2{font-size:2.2rem;margin-bottom:12px}
+.letter p{font-size:.93rem;line-height:1.78;color:#ffeff3}
+#rest{visibility:hidden}
+
+/* Scene 5: 3D Charging Heart Gate & Proposal */
+.hold-stage{
+  position:relative;
+  display:grid;
+  place-items:center;
+  margin:14px auto 4px;
+}
+.charge-ring{
+  position:absolute;
+  width:176px;
+  height:176px;
+  border-radius:50%;
+  border:2px dashed rgba(248,213,140,.35);
+  animation:spinSlow 16s linear infinite;
+  pointer-events:none;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+#hold{
+  font-size:9.2rem;
+  line-height:1.05;
+  margin:0;
+  padding:8px 22px;
+  box-shadow:none;
+  color:transparent;
+  background:linear-gradient(to top, var(--crimson) var(--p,0%), var(--champagne) calc(var(--p,0%) + 4%), rgba(255,255,255,.22) calc(var(--p,0%) + 5%));
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 0 24px rgba(255,62,127,.68));
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+#hold::after{display:none}
+#holdPct{
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--champagne);
+  font-size:1rem;
+  margin-top:4px;
+}
+
+.ask-card{
+  border-radius:24px;
+  padding:28px 20px;
+}
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-top:22px;
+}
+.btn-row button{margin-top:0}
+
+.promise-box{
+  margin-top:16px;
+  padding:18px;
+  border-radius:18px;
+  text-align:left;
+  font-size:.93rem;
+  line-height:1.75;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(248,213,140,.18);
+}
+
+/* Runaway No button & WhatsApp Good News CTA */
+.runaway-no{
+  transition:left .24s cubic-bezier(.22,1,.36,1), top .24s cubic-bezier(.22,1,.36,1), transform .22s ease, background .25s ease;
+  user-select:none;
+  touch-action:none;
+}
+.wa-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  margin-top:20px;
+  padding:15px 24px;
+  border-radius:99px;
+  text-decoration:none;
+  font:600 .98rem 'Poppins',sans-serif;
+  color:#082415;
+  background:linear-gradient(105deg,#c2ffd5 0%,#4be38a 45%,#25d366 100%);
+  box-shadow:
+    0 12px 32px rgba(37,211,102,.48),
+    0 2px 0 rgba(255,255,255,.6) inset,
+    0 -3px 8px rgba(12,92,43,.35) inset;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.wa-btn:hover{
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 16px 38px rgba(37,211,102,.65), 0 2px 0 rgba(255,255,255,.65) inset;
+}
+.wa-btn:active{transform:scale(.96)}
+
+/* Particle pops & falling petals */
+.pop,.petal{position:fixed;z-index:25;pointer-events:none}
+.pop{font-size:1.15rem;animation:pop 1s ease-out forwards}
+@keyframes pop{
+  0%{transform:translate(0,0) scale(.6);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) scale(1.45);opacity:0}
+}
+.petal{top:-40px;font-size:1.35rem;animation:fall linear both}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:.95}
+  100%{transform:translateY(112vh) rotate(360deg);opacity:.75}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+<!-- Ambient Aurora & 3D Velvet Grain Layers -->
+<div class="aurora"></div>
+<canvas id="scene3d"></canvas>
+<div class="grain"></div>
+
+<!-- Top Navigation Crest, Progress Dots & Music Toggle -->
+<header class="topbar">
+  <div class="crest">🌙 For Tanisha</div>
+  <div class="dots" aria-hidden="true">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+  <button id="mute" class="ghost" aria-label="Mute or unmute music">🔊</button>
+</header>
+
+<!-- SCENE 1: 3D Crystal Heart Intro -->
+<section class="scene on">
+  <div class="in">
+    <div class="flirt-tag">Private Invitation • Just For You ✨</div>
+    <div class="orb-wrap">
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="pulse">♥</div>
+    </div>
+    <h1>Hey Tanisha...</h1>
+    <p style="color:var(--muted);margin-top:8px">
+      Headphones pehan lo 🎧 aur volume thoda on rakhna...<br>
+      Dil thaam ke open karo, tumhare liye kuch bahut special banaya hai. 😉🌹
+    </p>
+    <button id="open">Tap to Open ✨</button>
+  </div>
+</section>
+
+<!-- SCENE 2: Upgraded Smooth & Flirty Lines + Aashram App Mention -->
+<section class="scene">
+  <div class="in">
+    <div class="flirt-card glass3d">
+      <div class="flirt-tag">Dil Ki Chori • Warning 😉</div>
+      <h1 class="line">Hey Jyotika...</h1>
+      <p class="line">
+        Ya phir chupke se tumhe sirf apni <span class="accent">Tanisha</span> bulaun? Sach kahun toh is naam pe thoda sa haq sirf mera lagta hai. 😉✨
+      </p>
+      <p class="line">
+        Waise neend mujhe bahut pyaari thi... par jabse <span class="app-pill">Aashram app</span> pe tumhare saath late-night baatein shuru hui hain, raat ke 2 baje bhi tumhare <span class="accent">"typing..."</span> ka wait karna meri sabse cute aadat ban gayi hai. 🌙💬
+      </p>
+      <p class="line">
+        Aur ek secret bataun? Tumhari ek smile aur woh thode se nakhre... kisi ka bhi chain churaane ke liye kaafi hain—aur mera dil toh tum kab ka chura chuki ho. 💘🔥
+      </p>
+    </div>
+    <button class="late" data-go="2">Aage dekho, abhi picture baaki hai →</button>
+  </div>
+</section>
+
+<!-- SCENE 3: 3D Tilt Romantic Polaroid Gallery -->
+<section class="scene">
+  <div class="in">
+    <h2>Why you're dangerously special</h2>
+    <div class="stack-meta">
+      <span id="cardCount">Memory 1 / 5</span>
+      <span>•</span>
+      <span>Move to tilt in 3D ✨</span>
+    </div>
+
+    <!-- PHOTOS: Built-in romantic SVG artwork; drop photo1.jpg...photo5.jpg in same folder to override -->
+    <div id="stack" tabindex="0" aria-label="Romantic memory cards. Tap or swipe for the next one">
+
+      <!-- Card 1: Golden Hour Smile -->
+      <article class="card" style="--r:-2.5deg">
+        <div class="photo">
+          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b0d2c"/>
+                <stop offset="50%" stop-color="#b8336a"/>
+                <stop offset="100%" stop-color="#f8b195"/>
+              </linearGradient>
+              <radialGradient id="sun1" cx="50%" cy="46%" r="42%">
+                <stop offset="0%" stop-color="#fff0c2"/>
+                <stop offset="45%" stop-color="#ff9a9e" stop-opacity=".75"/>
+                <stop offset="100%" stop-color="#ff3e7f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="320" fill="url(#g1)"/>
+            <circle cx="200" cy="145" r="125" fill="url(#sun1)"/>
+            <circle cx="200" cy="145" r="52" fill="#ffe6b5" opacity=".92"/>
+            <circle cx="80" cy="70" r="18" fill="#ffd27d" opacity=".28"/>
+            <circle cx="325" cy="88" r="24" fill="#ff9eb5" opacity=".25"/>
+            <circle cx="115" cy="215" r="12" fill="#fff" opacity=".32"/>
+            <circle cx="290" cy="195" r="15" fill="#ffd27d" opacity=".35"/>
+            <path d="M0 245 Q110 205 215 238 T400 225 L400 320 L0 320 Z" fill="#27081e" opacity=".88"/>
+            <path d="M0 272 Q140 240 265 268 T400 258 L400 320 L0 320 Z" fill="#170412"/>
+            <path d="M200 172 C200 172 178 156 178 142 C178 134 185 129 192 133 C196 135 198 139 200 142 C202 139 204 135 208 133 C215 129 222 134 222 142 C222 156 200 172 200 172 Z" fill="#ff3e7f" opacity=".92"/>
+            <text x="200" y="295" text-anchor="middle" fill="#ffd9a0" font-family="Playfair Display, serif" font-style="italic" font-size="16" opacity=".88">Golden Hour Magic ✨</text>
+          </svg>
+          <img src="photo1.jpg" alt="" onerror="this.remove()">
+          <span class="photo-badge">01 • Smile</span>
+        </div>
+        <p>Tumhari woh cute si smile... honestly illegal honi chahiye, kyunki dekhte hi mera kharab se kharab din bhi theek ho jaata hai. ✨😊</p>
+      </article>
+
+      <!-- Card 2: Late-Night Aashram App Chats -->
+      <article class="card" style="--r:2.6deg">
+        <div class="photo">
+          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#090517"/>
+                <stop offset="55%" stop-color="#220c35"/>
+                <stop offset="100%" stop-color="#4d153c"/>
+              </linearGradient>
+              <radialGradient id="moonGlow" cx="72%" cy="28%" r="35%">
+                <stop offset="0%" stop-color="#ffe8a3" stop-opacity=".6"/>
+                <stop offset="100%" stop-color="#ffe8a3" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="320" fill="url(#g2)"/>
+            <circle cx="290" cy="88" r="95" fill="url(#moonGlow)"/>
+            <path d="M296 52 A32 32 0 1 0 320 104 A26 26 0 1 1 296 52 Z" fill="#ffe6a3"/>
+            <circle cx="65" cy="54" r="2" fill="#fff"/>
+            <circle cx="135" cy="40" r="1.5" fill="#ffd27d"/>
+            <circle cx="205" cy="65" r="2.2" fill="#fff"/>
+            <circle cx="88" cy="112" r="1.6" fill="#ff9eb5"/>
+            <circle cx="345" cy="135" r="2" fill="#fff"/>
+            <rect x="46" y="128" width="188" height="42" rx="18" fill="#ffffff" fill-opacity=".14" stroke="#f8d58c" stroke-opacity=".45"/>
+            <text x="64" y="154" fill="#ffe8c2" font-family="Poppins, sans-serif" font-size="13">So gayi kya Tanisha? 🌙</text>
+            <rect x="148" y="182" width="206" height="44" rx="18" fill="#ff3e7f" fill-opacity=".32" stroke="#ff8cb4" stroke-opacity=".6"/>
+            <text x="166" y="209" fill="#fff5f7" font-family="Poppins, sans-serif" font-size="13">Nahi, tumse baat karni thi ✨</text>
+            <rect x="64" y="238" width="146" height="32" rx="16" fill="#f8d58c" fill-opacity=".2" stroke="#f8d58c" stroke-opacity=".5"/>
+            <text x="80" y="259" fill="#ffe3a3" font-family="Poppins, sans-serif" font-size="12">2:47 AM • typing...</text>
+          </svg>
+          <img src="photo2.jpg" alt="" onerror="this.remove()">
+          <span class="photo-badge">02 • Aashram App 🌙</span>
+        </div>
+        <p><span class="app-pill">Aashram app</span> pe hamari woh late-night chats... bina call kiye bhi tumhare texts mein itna sukoon hai ki subah kab ho jaati hai, pata hi nahi chalta. 🌙💬</p>
+      </article>
+
+      <!-- Card 3: Cozy Rainy Night / Comfort Zone -->
+      <article class="card" style="--r:-2deg">
+        <div class="photo">
+          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#190821"/>
+                <stop offset="60%" stop-color="#4e1439"/>
+                <stop offset="100%" stop-color="#8b264e"/>
+              </linearGradient>
+              <radialGradient id="lamp" cx="50%" cy="38%" r="48%">
+                <stop offset="0%" stop-color="#ffdfa0" stop-opacity=".85"/>
+                <stop offset="45%" stop-color="#ff6b9e" stop-opacity=".3"/>
+                <stop offset="100%" stop-color="#190821" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="320" fill="url(#g3)"/>
+            <circle cx="200" cy="128" r="140" fill="url(#lamp)"/>
+            <g stroke="#ffd9e6" stroke-opacity=".22" stroke-width="1.2">
+              <line x1="70" y1="20" x2="55" y2="85"/>
+              <line x1="130" y1="10" x2="115" y2="75"/>
+              <line x1="270" y1="25" x2="255" y2="90"/>
+              <line x1="330" y1="15" x2="315" y2="80"/>
+              <line x1="95" y1="120" x2="80" y2="185"/>
+              <line x1="310" y1="115" x2="295" y2="180"/>
+            </g>
+            <path d="M108 168 Q200 84 292 168 Q265 155 245 168 Q222 155 200 168 Q178 155 155 168 Q135 155 108 168 Z" fill="#23071c" stroke="#f8d58c" stroke-width="1.5"/>
+            <line x1="200" y1="162" x2="200" y2="255" stroke="#f8d58c" stroke-width="2.5"/>
+            <path d="M200 255 Q200 268 188 268" fill="none" stroke="#f8d58c" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="174" cy="204" r="16" fill="#2a0922"/>
+            <path d="M150 278 Q154 226 174 226 Q194 226 198 278 Z" fill="#2a0922"/>
+            <circle cx="224" cy="208" r="14.5" fill="#2a0922"/>
+            <path d="M202 278 Q206 230 224 230 Q242 230 246 278 Z" fill="#2a0922"/>
+            <text x="200" y="302" text-anchor="middle" fill="#ffe3b8" font-family="Playfair Display, serif" font-style="italic" font-size="16">My Safest Comfort Zone 🫂</text>
+          </svg>
+          <img src="photo3.jpg" alt="" onerror="this.remove()">
+          <span class="photo-badge">03 • Comfort</span>
+        </div>
+        <p>You're my safest comfort zone. Tumhare saath mujhe cool banne ki acting nahi karni padti—bas real rehna hi kaafi lagta hai. 🫂🍷</p>
+      </article>
+
+      <!-- Card 4: Floating Sky Lanterns -->
+      <article class="card" style="--r:2.2deg">
+        <div class="photo">
+          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#13051b"/>
+                <stop offset="55%" stop-color="#3c0e31"/>
+                <stop offset="100%" stop-color="#190517"/>
+              </linearGradient>
+              <radialGradient id="lanGlow" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#fff4c4"/>
+                <stop offset="55%" stop-color="#ff9955" stop-opacity=".8"/>
+                <stop offset="100%" stop-color="#ff3e7f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="320" fill="url(#g4)"/>
+            <g>
+              <circle cx="200" cy="128" r="76" fill="url(#lanGlow)" opacity=".65"/>
+              <path d="M178 96 Q200 84 222 96 L216 146 Q200 154 184 146 Z" fill="#ffb86c" stroke="#ffecc2" stroke-width="1.4"/>
+              <ellipse cx="200" cy="146" rx="15" ry="4" fill="#fff6d1"/>
+            </g>
+            <g opacity=".85">
+              <circle cx="96" cy="158" r="44" fill="url(#lanGlow)" opacity=".5"/>
+              <path d="M84 140 Q96 133 108 140 L105 168 Q96 173 87 168 Z" fill="#ff9e6d"/>
+            </g>
+            <g opacity=".82">
+              <circle cx="308" cy="108" r="42" fill="url(#lanGlow)" opacity=".5"/>
+              <path d="M297 91 Q308 85 319 91 L316 117 Q308 122 300 117 Z" fill="#ffb37a"/>
+            </g>
+            <g opacity=".65">
+              <path d="M135 66 Q142 62 149 66 L147 84 Q142 87 137 84 Z" fill="#ffd27d"/>
+              <path d="M268 182 Q275 178 282 182 L280 200 Q275 203 270 200 Z" fill="#ff9eb5"/>
+            </g>
+            <rect x="0" y="242" width="400" height="78" fill="#120415" opacity=".75"/>
+            <ellipse cx="200" cy="268" rx="46" ry="7" fill="#ffb86c" opacity=".35"/>
+            <ellipse cx="96" cy="276" rx="22" ry="4" fill="#ff9e6d" opacity=".25"/>
+            <text x="200" y="302" text-anchor="middle" fill="#ffe0ad" font-family="Playfair Display, serif" font-style="italic" font-size="16">Thodi Si Nakhrili, Poori Pyaari 🏮</text>
+          </svg>
+          <img src="photo4.jpg" alt="" onerror="this.remove()">
+          <span class="photo-badge">04 • Flirty Vibe</span>
+        </div>
+        <p>Thodi si nakhrili, thodi si pyaari... aur sach kahun toh mere dil ki sabse khoobsurat chori ho tum. 🏮😉</p>
+      </article>
+
+      <!-- Card 5: Twin Constellations -->
+      <article class="card" style="--r:-1.6deg">
+        <div class="photo">
+          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#11041a"/>
+                <stop offset="50%" stop-color="#350c32"/>
+                <stop offset="100%" stop-color="#691544"/>
+              </linearGradient>
+              <radialGradient id="neb5" cx="50%" cy="46%" r="48%">
+                <stop offset="0%" stop-color="#ff4d8d" stop-opacity=".5"/>
+                <stop offset="60%" stop-color="#ffd27d" stop-opacity=".16"/>
+                <stop offset="100%" stop-color="#11041a" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="320" fill="url(#g5)"/>
+            <circle cx="200" cy="148" r="145" fill="url(#neb5)"/>
+            <polyline points="200,225 135,162 122,120 152,92 184,104 200,124 216,104 248,92 278,120 265,162 200,225" fill="rgba(255,62,127,.12)" stroke="#f8d58c" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <g fill="#fff6db">
+              <circle cx="200" cy="225" r="4"/>
+              <circle cx="135" cy="162" r="3.5"/>
+              <circle cx="122" cy="120" r="3"/>
+              <circle cx="152" cy="92" r="4"/>
+              <circle cx="184" cy="104" r="3"/>
+              <circle cx="200" cy="124" r="4.5" fill="#ff73a5"/>
+              <circle cx="216" cy="104" r="3"/>
+              <circle cx="248" cy="92" r="4"/>
+              <circle cx="278" cy="120" r="3"/>
+              <circle cx="265" cy="162" r="3.5"/>
+            </g>
+            <line x1="58" y1="68" x2="112" y2="42" stroke="#fff3d6" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="58" cy="68" r="3" fill="#fff"/>
+            <text x="200" y="286" text-anchor="middle" fill="#ffe4b5" font-family="Great Vibes, cursive" font-size="30">Just You, Tanisha ✨</text>
+          </svg>
+          <img src="photo5.jpg" alt="" onerror="this.remove()">
+          <span class="photo-badge">05 • Forever</span>
+        </div>
+        <p>Aur sabse dangerous baat? Tum jitni normal banti ho, utni hi zyada special lagti jaati ho... har roz thoda aur. 💫❤️</p>
+      </article>
+    </div>
+
+    <p class="hint" id="stackHint">Tap or swipe the photo ✨</p>
+    <button class="late" id="toLetter">Ab ek dil ki baat →</button>
+  </div>
+</section>
+
+<!-- SCENE 4: 3D Velvet Envelope & Typewriter Confession -->
+<section class="scene">
+  <div class="in">
+    <button id="env" aria-label="Open the letter">
+      <span class="pocket"></span>
+      <i></i>
+      <b>♥</b>
+    </button>
+    <p class="hint" id="envHint">Tumhare liye ek secret letter hai 💌 Gold wax seal pe tap karo</p>
+
+    <div class="letter glass3d" id="letterCard" hidden>
+      <h2>Meri Tanisha,</h2>
+      <p style="white-space:pre-line" aria-live="off"><span id="typed"></span><span id="rest"></span></p>
+    </div>
+
+    <button class="late" data-go="4">Ek last sawaal hai 🌹</button>
+  </div>
+</section>
+
+<!-- SCENE 5: Hold-the-Heart Unlock & Proposal -->
+<section class="scene">
+  <div class="in">
+    <div id="gate">
+      <h2>Ek last cheez...</h2>
+      <p>Mere dil ka lock kholne ke liye is heart ko tab tak dabaye rakho jab tak meri heartbeat <span class="accent">100%</span> na ho jaye 🥺💓</p>
+      <div class="hold-stage">
+        <div class="charge-ring"></div>
+        <button id="hold" aria-label="Press and hold the heart">♥</button>
+      </div>
+      <div id="holdPct">0% • Press &amp; hold</div>
+    </div>
+
+    <div id="ask" class="ask-card glass3d" hidden>
+      <div class="flirt-tag">Final Question 🌹</div>
+      <h1>Tanisha, will you be mine?</h1>
+      <p>
+        <span class="app-pill">Aashram app</span> ki late-night partner se<br>
+        meri life-partner banogi? 😉🌹
+      </p>
+      <div class="btn-row" id="askBtns">
+        <button id="yes">Haan, bilkul 💖</button>
+        <button id="noBtn" class="ghost runaway-no" type="button">Nahi 🙈</button>
+      </div>
+      <p class="hint" id="dodgeHint" style="min-height:22px;margin-top:14px"></p>
+    </div>
+
+    <div id="reply" aria-live="polite"></div>
+  </div>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+const scenes = [...document.querySelectorAll('.scene')];
+const dots = [...document.querySelectorAll('.dot')];
+const muteBtn = $('#mute');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const R = Math.random;
+
+/* ============================================================
+1. INSTANT ROMANTIC PIANO MUSIC (Tone.js Synchronous Chain + Web Audio Backup)
+   Avoids async Tone.Reverb silence bug so romantic melody plays immediately on tap
+   ============================================================ */
+let isMuted = false, musicStarted = false, usingTone = false;
+let toneLoop = null, chordSynth = null, melodySynth = null, fxSynth = null;
+let fallbackCtx = null, fallbackGain = null, fallbackTimer = null;
+
+function startFallbackSynth(){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!fallbackCtx) fallbackCtx = new AC();
+    if(fallbackCtx.state === 'suspended') fallbackCtx.resume();
+
+    if(!fallbackGain){
+      fallbackGain = fallbackCtx.createGain();
+      fallbackGain.gain.value = isMuted ? 0 : 0.42;
+      fallbackGain.connect(fallbackCtx.destination);
+    }
+    if(fallbackTimer) return;
+
+    const melody = [
+      440.00, 523.25, 659.25, 587.33,
+      523.25, 440.00, 349.23, 440.00,
+      587.33, 523.25, 440.00, 392.00,
+      392.00, 440.00, 523.25, 440.00
+    ];
+    const bass = [174.61, 146.83, 116.54, 130.81];
+    let step = 0;
+
+    function playTone(freq, dur, vol, type){
+      if(!fallbackCtx || isMuted) return;
+      const now = fallbackCtx.currentTime;
+      const osc = fallbackCtx.createOscillator();
+      const g = fallbackCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.035);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(g);
+      g.connect(fallbackGain);
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
+    }
+
+    const tick = () => {
+      if(isMuted) return;
+      if(step % 4 === 0){
+        const b = bass[Math.floor(step / 4) % bass.length];
+        playTone(b, 2.2, 0.25, 'triangle');
+        playTone(b * 2, 2.0, 0.14, 'sine');
+      }
+      playTone(melody[step % melody.length], 1.1, 0.28, 'sine');
+      step++;
+    };
+    tick();
+    fallbackTimer = setInterval(tick, 560);
+  }catch(e){}
+}
+
+function startMusic(){
+  muteBtn.style.display = 'flex';
+  if(musicStarted){
+    if(usingTone && typeof Tone !== 'undefined' && Tone.context.state !== 'running'){
+      Tone.context.resume().catch(() => {});
+    }else if(fallbackCtx && fallbackCtx.state === 'suspended'){
+      fallbackCtx.resume().catch(() => {});
+    }
+    return;
+  }
+  musicStarted = true;
+
+  if(typeof Tone !== 'undefined'){
+    try{
+      // Call Tone.start() synchronously inside user gesture
+      const startPromise = Tone.start();
+      if(Tone.context.state === 'suspended'){
+        Tone.context.resume().catch(() => {});
+      }
+
+      // 100% synchronous effects chain (no async Tone.Reverb impulse delay)
+      const masterFilter = new Tone.Filter(2600, 'lowpass').toDestination();
+      const echo = new Tone.FeedbackDelay('8n.', 0.26).connect(masterFilter);
+
+      chordSynth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'triangle' },
+        envelope: { attack: 0.12, decay: 0.5, sustain: 0.5, release: 1.9 }
+      }).connect(masterFilter);
+      chordSynth.volume.value = -8;
+
+      melodySynth = new Tone.Synth({
+        oscillator: { type: 'sine' },
+        envelope: { attack: 0.015, decay: 0.35, sustain: 0.22, release: 1.3 }
+      }).connect(echo);
+      melodySynth.volume.value = -2;
+
+      fxSynth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'sine' },
+        envelope: { attack: 0.01, decay: 0.28, sustain: 0.1, release: 0.9 }
+      }).connect(echo);
+      fxSynth.volume.value = -3;
+
+      // Dreamy Romantic Progression (Fmaj7 -> Dm7 -> Bbmaj7 -> C6)
+      const chords = [
+        ['F3', 'A3', 'C4', 'E4'],
+        ['D3', 'F3', 'A3', 'C4'],
+        ['Bb2', 'D3', 'F3', 'A3'],
+        ['C3', 'E3', 'G3', 'A3']
+      ];
+      const notes = [
+        'A4', 'C5', 'E5', 'D5',
+        'C5', 'A4', 'F4', 'A4',
+        'D5', 'C5', 'A4', 'G4',
+        'G4', 'A4', 'C5', 'A4'
+      ];
+
+      let step = 0;
+      Tone.Transport.bpm.value = 78;
+      toneLoop = new Tone.Loop(time => {
+        if(step % 4 === 0){
+          chordSynth.triggerAttackRelease(chords[Math.floor(step / 4) % chords.length], '1n', time);
+        }
+        melodySynth.triggerAttackRelease(notes[step % notes.length], '4n', time);
+        step++;
+      }, '4n').start(0);
+
+      Tone.Transport.start();
+      // Immediate sparkling welcome chord so music is heard instantly
+      fxSynth.triggerAttackRelease(['F4', 'A4', 'C5', 'E5'], '2n');
+      usingTone = true;
+
+      // Safety fallback if browser blocked Tone context
+      Promise.resolve(startPromise).then(() => {
+        if(Tone.context.state !== 'running'){
+          usingTone = false;
+          startFallbackSynth();
+        }
+      }).catch(() => {
+        usingTone = false;
+        startFallbackSynth();
+      });
+      return;
+    }catch(err){
+      usingTone = false;
+      startFallbackSynth();
+    }
+  }else{
+    startFallbackSynth();
+  }
+}
+
+function playSfx(kind){
+  if(isMuted) return;
+  try{
+    if(usingTone && fxSynth && typeof Tone !== 'undefined'){
+      const now = Tone.now();
+      if(kind === 'dodge'){
+        fxSynth.triggerAttackRelease('E5', '16n', now);
+        fxSynth.triggerAttackRelease('G5', '16n', now + 0.06);
+      }else if(kind === 'card'){
+        fxSynth.triggerAttackRelease(['C5', 'E5'], '16n', now);
+      }else if(kind === 'yes'){
+        ['F4', 'A4', 'C5', 'E5', 'F5', 'A5'].forEach((n, idx) => {
+          fxSynth.triggerAttackRelease(n, '2n', now + idx * 0.085);
+        });
+      }
+      return;
+    }
+    // Pure Web Audio fallback chime
+    if(fallbackCtx && fallbackGain){
+      const now = fallbackCtx.currentTime;
+      const freqs = kind === 'yes' ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 783.99];
+      freqs.forEach((f, idx) => {
+        const osc = fallbackCtx.createOscillator();
+        const g = fallbackCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.07);
+        g.gain.setValueAtTime(0.001, now + idx * 0.07);
+        g.gain.linearRampToValueAtTime(0.24, now + idx * 0.07 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.45);
+        osc.connect(g);
+        g.connect(fallbackGain);
+        osc.start(now + idx * 0.07);
+        osc.stop(now + idx * 0.07 + 0.5);
+      });
+    }
+  }catch(e){}
+}
+
+muteBtn.onclick = () => {
+  isMuted = !isMuted;
+  if(typeof Tone !== 'undefined' && Tone.Destination){
+    Tone.Destination.mute = isMuted;
+  }
+  if(fallbackGain && fallbackCtx){
+    fallbackGain.gain.setTargetAtTime(isMuted ? 0 : 0.42, fallbackCtx.currentTime, 0.05);
+  }
+  muteBtn.textContent = isMuted ? '🔇' : '🔊';
+  if(!isMuted && !musicStarted) startMusic();
+};
+
+/* ============================================================
+2. SCENE NAVIGATION & PROGRESS DOTS
+   ============================================================ */
+function go(n){
+  scenes.forEach((s, i) => {
+    s.classList.toggle('on', i === n);
+    s.inert = i !== n;
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === n));
+}
+go(0);
+
+document.querySelectorAll('[data-go]').forEach(b => {
+  b.onclick = () => go(+b.dataset.go);
+});
+
+$('#open').onclick = async () => {
+  startMusic();
+  go(1);
+  for(const l of document.querySelectorAll('.line')){
+    await wait(l.tagName === 'H1' ? 500 : 1450);
+    l.classList.add('show');
+  }
+  await wait(1100);
+  scenes[1].querySelector('.late').classList.add('show');
+};
+
+/* ============================================================
+3. 3D TILT INTERACTIVE POLAROID STACK
+   ============================================================ */
+const stack = $('#stack');
+const cards = [...stack.children];
+cards.forEach((c, i) => c.style.zIndex = cards.length - i);
+
+let current = 0, startX = 0, pointerDown = false;
+
+function updateCardMeta(){
+  $('#cardCount').textContent = `Memory ${Math.min(current + 1, cards.length)} / ${cards.length}`;
+}
+updateCardMeta();
+
+function nextCard(dir){
+  if(current >= cards.length - 1) return;
+  const top = cards[current];
+  top.classList.remove('tilting');
+  top.style.setProperty('--x', (dir * 135) + '%');
+  top.style.setProperty('--rot', (dir * 22) + 'deg');
+  top.classList.add('gone');
+  playSfx('card');
+  current++;
+  updateCardMeta();
+  if(current === cards.length - 1){
+    $('#toLetter').classList.add('show');
+    $('#stackHint').textContent = 'Last one 🤍 (Neeche button tap karo)';
+  }
+}
+
+function tiltCard(e){
+  const top = cards[current];
+  if(!top) return;
+  const rect = top.getBoundingClientRect();
+  const px = (e.clientX - rect.left) / rect.width;
+  const py = (e.clientY - rect.top) / rect.height;
+  const rx = (0.5 - py) * 16;
+  const ry = (px - 0.5) * 18;
+  top.classList.add('tilting');
+  top.style.setProperty('--rx', rx.toFixed(1) + 'deg');
+  top.style.setProperty('--ry', ry.toFixed(1) + 'deg');
+  top.style.setProperty('--gx', Math.round(px * 100) + '%');
+  top.style.setProperty('--gy', Math.round(py * 100) + '%');
+}
+
+function resetTilt(){
+  const top = cards[current];
+  if(!top) return;
+  top.classList.remove('tilting');
+  top.style.setProperty('--rx', '0deg');
+  top.style.setProperty('--ry', '0deg');
+}
+
+stack.onpointerdown = e => {
+  pointerDown = true;
+  startX = e.clientX;
+  try{ stack.setPointerCapture(e.pointerId); }catch(err){}
+};
+stack.onpointermove = e => tiltCard(e);
+stack.onpointerleave = resetTilt;
+stack.onpointerup = e => {
+  if(!pointerDown) return;
+  pointerDown = false;
+  resetTilt();
+  nextCard(e.clientX - startX > 30 ? 1 : -1);
+};
+stack.onkeydown = e => {
+  if(e.key === 'Enter' || e.key === ' '){
+    e.preventDefault();
+    nextCard(-1);
+  }
+};
+
+/* ============================================================
+4. 3D VELVET ENVELOPE & TYPEWRITER LETTER (Aashram App Mention)
+   ============================================================ */
+const letterText = `Sach bolun? Mujhe khud nahi pata yeh sab kab aur kaise shuru hua.
+
+Shayad Aashram app pe hamari un late-night baaton mein, jab poori duniya so rahi hoti thi aur main bas tumhare "typing..." ka wait karte hue muskura raha hota tha.
+
+Dheere-dheere tum sirf meri best friend nahi rahi. Tum woh insaan ban gayi jisse baat kiye bina mera din adhoora lagta hai... aur thoda sa flirt na karun toh sukoon nahi milta. 😉
+
+Ab chhupana mushkil hai — mujhe tumse pyaar ho gaya hai, Tanisha. 🤍✨
+
+Aur haan, jawab jo bhi ho, hamari dosti aur hamari woh raat bhar ki baatein mere liye hamesha sabse keemti rahengi.`;
+
+$('#rest').textContent = letterText;
+$('#toLetter').onclick = () => go(3);
+
+$('#env').onclick = async function(){
+  this.disabled = true;
+  this.classList.add('open');
+  playSfx('card');
+  const rect = this.getBoundingClientRect();
+  burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+  await wait(1000);
+  this.hidden = true;
+  $('#envHint').hidden = true;
+  $('#letterCard').hidden = false;
+
+  const chars = Array.from(letterText);
+  for(let i = 1; i <= chars.length; i++){
+    $('#typed').textContent = chars.slice(0, i).join('');
+    $('#rest').textContent = chars.slice(i).join('');
+    await wait('.?!—'.includes(chars[i - 1]) ? 280 : 32);
+  }
+  scenes[3].querySelector('.late').classList.add('show');
+};
+
+/* ============================================================
+5. HOLD-THE-HEART UNLOCK, RUNAWAY NO BUTTON & WHATSAPP GOOD NEWS
+   ============================================================ */
+const WHATSAPP_NUMBER = '918271009279';
+const WHATSAPP_MSG = encodeURIComponent(
+  'Good News!! 💖 Maine HAAN bol diya! Ab Aashram app ki late-night chats se aage badhne ka time aa gaya hai 😉🌹 — Tumhari Tanisha ✨'
+);
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MSG}`;
+
+const noBtn = $('#noBtn');
+const yesBtn = $('#yes');
+const dodgeHint = $('#dodgeHint');
+
+const noLabels = [
+  'Pakad ke dikhao 😜',
+  'Arre itna bhaav? 😉',
+  'Aashram app ki kasam, Haan bolo! 🌙',
+  'Nahi wala button bhaag gaya 🏃‍♂️💨',
+  'Nice try Tanisha 😏',
+  'Dil todogi kya? Haan dabao 🥺',
+  'Sirf Haan hi chalega 💖'
+];
+const dodgeHints = [
+  'Hehe, Nahi bolna mana hai 😉',
+  'Yeh button haath nahi aayega 😜',
+  'Dekho "Haan, bilkul" kitna pyaara lag raha hai 💖',
+  'Har baar aage bhaag jayega, bas Haan kar do na 🥺✨'
+];
+let noDodges = 0;
+let lastDodgeTime = 0;
+
+function dodgeNo(e){
+  if(e){
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  // Prevent duplicate jumps from overlapping touchstart/pointerdown/click events
+  const now = Date.now();
+  if(now - lastDodgeTime < 180) return;
+  lastDodgeTime = now;
+
+  const rect = noBtn.getBoundingClientRect();
+  burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+  playSfx('dodge');
+
+  // Reparent to body on first dodge so fixed coordinates roam the whole viewport smoothly
+  if(noBtn.parentElement !== document.body){
+    noBtn.style.position = 'fixed';
+    noBtn.style.zIndex = '40';
+    noBtn.style.margin = '0';
+    noBtn.style.left = rect.left + 'px';
+    noBtn.style.top = rect.top + 'px';
+    document.body.appendChild(noBtn);
+  }
+
+  noBtn.textContent = noLabels[noDodges % noLabels.length];
+  dodgeHint.textContent = dodgeHints[noDodges % dodgeHints.length];
+  noDodges++;
+
+  // Gently grow the Yes button with each dodge
+  const grow = Math.min(1 + noDodges * 0.06, 1.32);
+  yesBtn.style.transform = `scale(${grow.toFixed(2)})`;
+
+  // Calculate safe random jump coordinates away from current spot & Yes button
+  const btnW = Math.max(noBtn.offsetWidth, 160);
+  const btnH = Math.max(noBtn.offsetHeight, 50);
+  const pad = 16;
+  const maxX = Math.max(pad, innerWidth - btnW - pad);
+  const maxY = Math.max(pad + 64, innerHeight - btnH - pad);
+  const yesRect = yesBtn.getBoundingClientRect();
+
+  let nx = pad, ny = pad + 70;
+  for(let tries = 0; tries < 20; tries++){
+    const candX = pad + R() * Math.max(10, maxX - pad);
+    const candY = (pad + 64) + R() * Math.max(20, maxY - (pad + 64));
+    const farEnough = Math.hypot(candX - rect.left, candY - rect.top) > 110;
+    const overlapsYes = !(
+      candX + btnW < yesRect.left - 16 ||
+      candX > yesRect.right + 16 ||
+      candY + btnH < yesRect.top - 16 ||
+      candY > yesRect.bottom + 16
+    );
+    nx = candX;
+    ny = candY;
+    if(farEnough && !overlapsYes) break;
+  }
+
+  requestAnimationFrame(() => {
+    noBtn.style.left = Math.round(nx) + 'px';
+    noBtn.style.top = Math.round(ny) + 'px';
+  });
+}
+
+// Triggers on hover (desktop) AND tap/click (mobile & desktop)
+noBtn.addEventListener('mouseenter', dodgeNo);
+noBtn.addEventListener('pointerdown', dodgeNo);
+noBtn.addEventListener('touchstart', dodgeNo, { passive: false });
+noBtn.addEventListener('click', dodgeNo);
+
+function showReply(title, html){
+  $('#ask').hidden = true;
+  noBtn.hidden = true;
+  noBtn.style.display = 'none';
+  $('#reply').innerHTML = `
+    <div class="ask-card glass3d">
+      <h1>${title}</h1>
+      <div class="promise-box">${html}</div>
+      <a class="wa-btn" href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">
+        💬 Good News WhatsApp Pe Bhejo 💖
+      </a>
+    </div>
+  `;
+}
+
+yesBtn.onclick = () => {
+  playSfx('yes');
+  showReply(
+    'Yayy! Officially Mine 💖',
+    `Aaj se mere teen pakke promises:<br><br>
+    🌷 <b>Aap mere liye sabse pehle rhoge</b>, hamesha.<br>
+    🌙 <b>Aashram app</b> pe raat ke 3 baje bhi bina soye har baat sunna (aur thoda tang karna 😉).<br>
+    🫶 Aapko har roz itna special feel karana ki blush karna band hi na ho.<br><br>
+    Ab neeche tap karo aur yeh <b>Good News</b> seedha muje message bhej do! 💌✨`
+  );
+  rain();
+  trigger3DHeartFormation();
+};
+
+/* Tap sparkles & petal rain */
+function sprinkle(cls, text, css, life){
+  const s = document.createElement('span');
+  s.className = cls;
+  s.textContent = text;
+  s.style.cssText = css;
+  document.body.append(s);
+  setTimeout(() => s.remove(), life);
+}
+
+function burst(px, py, n = 7){
+  const icons = ['💖', '✨', '🌹', '💫'];
+  for(let i = 0; i < n; i++){
+    sprinkle(
+      'pop',
+      icons[i % icons.length],
+      `left:${px}px;top:${py}px;--dx:${(R() - .5) * 220}px;--dy:${(R() - .72) * 220}px`,
+      1000
+    );
+  }
+}
+
+function rain(){
+  const icons = ['🌹', '🌸', '💗', '✨'];
+  for(let i = 0; i < 75; i++){
+    sprinkle(
+      'petal',
+      icons[i % icons.length],
+      `left:${R() * 96}%;animation-delay:${R() * 4.5}s;animation-duration:${4 + R() * 3}s`,
+      12500
+    );
+  }
+}
+
+addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 5));
+
+/* Hold-the-heart mechanic */
+const hold = $('#hold');
+const holdPct = $('#holdPct');
+let fill = 0, timer = 0, heartBoost = 0;
+
+function startHold(){
+  if(timer) return;
+  timer = setInterval(() => {
+    fill = Math.min(100, fill + 2);
+    heartBoost = fill / 100;
+    hold.style.setProperty('--p', fill + '%');
+    holdPct.textContent = `${fill}% • Heartbeat rising 💓`;
+    if(fill >= 100){
+      clearInterval(timer);
+      timer = 0;
+      playSfx('yes');
+      $('#gate').hidden = true;
+      $('#ask').hidden = false;
+      burst(innerWidth / 2, innerHeight / 2, 36);
+      navigator.vibrate?.(160);
+    }
+  }, 38);
+}
+
+function stopHold(){
+  if(fill >= 100) return;
+  clearInterval(timer);
+  timer = 0;
+  fill = 0;
+  heartBoost = 0;
+  hold.style.setProperty('--p', '0%');
+  holdPct.textContent = '0% • Press & hold';
+}
+
+hold.onpointerdown = startHold;
+hold.onpointerup = hold.onpointercancel = hold.onpointerleave = hold.onkeyup = stopHold;
+hold.onkeydown = e => { if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); startHold(); } };
+hold.oncontextmenu = e => e.preventDefault();
+
+/* ============================================================
+6. THREE.JS 3D VELVET GALAXY: FLOATING 3D HEARTS, GEMS & STARDUST
+   ============================================================ */
+let formHeartMode = false;
+let mouseX = 0, mouseY = 0;
+
+addEventListener('pointermove', e => {
+  mouseX = (e.clientX / innerWidth - 0.5) * 2;
+  mouseY = (e.clientY / innerHeight - 0.5) * 2;
+});
+
+function trigger3DHeartFormation(){
+  formHeartMode = true;
+}
+
+function initThreeScene(){
+  try{
+    if(typeof THREE === 'undefined') return;
+    const canvas = $('#scene3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setSize(innerWidth, innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 120);
+    camera.position.z = 26;
+
+    scene.add(new THREE.AmbientLight(0xffcad4, 0.65));
+
+    const goldLight = new THREE.PointLight(0xffd584, 2.4, 70);
+    goldLight.position.set(14, 14, 18);
+    scene.add(goldLight);
+
+    const roseLight = new THREE.PointLight(0xff2e74, 2.6, 70);
+    roseLight.position.set(-16, -10, 14);
+    scene.add(roseLight);
+
+    function makeGlowSprite(hex){
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.28, hex);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const heartShape = new THREE.Shape();
+    heartShape.moveTo(0, 0.35);
+    heartShape.bezierCurveTo(0, 0.35, -0.55, 1.0, -1.15, 0.55);
+    heartShape.bezierCurveTo(-1.75, 0.1, -1.35, -0.7, 0, -1.45);
+    heartShape.bezierCurveTo(1.35, -0.7, 1.75, 0.1, 1.15, 0.55);
+    heartShape.bezierCurveTo(0.55, 1.0, 0, 0.35, 0, 0.35);
+
+    const heartGeo = new THREE.ExtrudeGeometry(heartShape, {
+      depth: 0.34,
+      bevelEnabled: true,
+      bevelSegments: 4,
+      steps: 1,
+      bevelSize: 0.14,
+      bevelThickness: 0.14
+    });
+    heartGeo.center();
+
+    const matRose = new THREE.MeshStandardMaterial({
+      color: 0xff3e7f,
+      emissive: 0x520825,
+      roughness: 0.22,
+      metalness: 0.68
+    });
+    const matGold = new THREE.MeshStandardMaterial({
+      color: 0xf8d58c,
+      emissive: 0x452908,
+      roughness: 0.25,
+      metalness: 0.85
+    });
+
+    const floaters = [];
+    const gemGeo = new THREE.OctahedronGeometry(0.42, 0);
+
+    for(let i = 0; i < 24; i++){
+      const isHeart = i < 16;
+      const mesh = new THREE.Mesh(
+        isHeart ? heartGeo : gemGeo,
+        i % 3 === 0 ? matGold : matRose
+      );
+      const scale = isHeart ? (0.35 + R() * 0.45) : (0.55 + R() * 0.6);
+      mesh.scale.setScalar(scale);
+
+      const angle = (i / 24) * Math.PI * 2;
+      const hx = 11.5 * Math.pow(Math.sin(angle), 3) * 0.68;
+      const hy = (9.5 * Math.cos(angle) - 3.6 * Math.cos(2 * angle) - 1.5 * Math.cos(3 * angle) - 0.7 * Math.cos(4 * angle)) * 0.68;
+
+      mesh.position.set(
+        (R() - 0.5) * 34,
+        (R() - 0.5) * 26,
+        (R() - 0.5) * 18 - 4
+      );
+      mesh.rotation.set(R() * 6, R() * 6, R() * 6);
+      scene.add(mesh);
+
+      floaters.push({
+        mesh,
+        speedY: 0.008 + R() * 0.014,
+        rotX: (R() - 0.5) * 0.015,
+        rotY: (R() - 0.5) * 0.02,
+        phase: R() * Math.PI * 2,
+        target: new THREE.Vector3(hx, hy, (R() - 0.5) * 3)
+      });
+    }
+
+    const count = 260;
+    const pos = new Float32Array(count * 3);
+    const basePos = [];
+    const heartPos = [];
+
+    for(let i = 0; i < count; i++){
+      const bx = (R() - 0.5) * 44;
+      const by = (R() - 0.5) * 34;
+      const bz = (R() - 0.5) * 26 - 4;
+      pos[i * 3] = bx;
+      pos[i * 3 + 1] = by;
+      pos[i * 3 + 2] = bz;
+      basePos.push({ x: bx, y: by, z: bz, p: R() * 7 });
+
+      const t = (i / count) * Math.PI * 2;
+      const k = 0.55 + (R() - 0.5) * 0.08;
+      heartPos.push({
+        x: 16 * Math.pow(Math.sin(t), 3) * k,
+        y: (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * k,
+        z: (R() - 0.5) * 4
+      });
+    }
+
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const starMat = new THREE.PointsMaterial({
+      size: 0.72,
+      map: makeGlowSprite('#ff9ec4'),
+      transparent: true,
+      opacity: 0.88,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const starField = new THREE.Points(starGeo, starMat);
+    scene.add(starField);
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate(){
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      const targetCamX = mouseX * 2.2;
+      const targetCamY = -mouseY * 1.6;
+      const targetCamZ = 26 - heartBoost * 4.5;
+      camera.position.x += (targetCamX - camera.position.x) * 0.04;
+      camera.position.y += (targetCamY - camera.position.y) * 0.04;
+      camera.position.z += (targetCamZ - camera.position.z) * 0.05;
+      camera.lookAt(0, 0, 0);
+
+      goldLight.position.x = Math.sin(t * 0.5) * 16;
+      roseLight.position.y = Math.cos(t * 0.4) * 14;
+
+      for(const f of floaters){
+        f.mesh.rotation.x += f.rotX;
+        f.mesh.rotation.y += f.rotY + (formHeartMode ? 0.015 : 0);
+        if(formHeartMode){
+          f.mesh.position.x += (f.target.x - f.mesh.position.x) * 0.03;
+          f.mesh.position.y += (f.target.y + Math.sin(t * 2 + f.phase) * 0.35 - f.mesh.position.y) * 0.03;
+          f.mesh.position.z += (f.target.z - f.mesh.position.z) * 0.03;
+        }else{
+          f.mesh.position.y += f.speedY + heartBoost * 0.04;
+          f.mesh.position.x += Math.sin(t * 0.7 + f.phase) * 0.012;
+          if(f.mesh.position.y > 16) f.mesh.position.y = -16;
+        }
+      }
+
+      const arr = starGeo.attributes.position.array;
+      for(let i = 0; i < count; i++){
+        const ix = i * 3;
+        if(formHeartMode){
+          const hp = heartPos[i];
+          const beatScale = 1 + Math.sin(t * 3) * 0.05;
+          arr[ix] += (hp.x * beatScale - arr[ix]) * 0.04;
+          arr[ix + 1] += (hp.y * beatScale - arr[ix + 1]) * 0.04;
+          arr[ix + 2] += (hp.z - arr[ix + 2]) * 0.04;
+        }else{
+          const bp = basePos[i];
+          arr[ix + 1] += 0.012 + heartBoost * 0.05;
+          if(arr[ix + 1] > 17) arr[ix + 1] = -17;
+          arr[ix] = bp.x + Math.sin(t * 0.5 + bp.p) * 0.6;
+        }
+      }
+      starGeo.attributes.position.needsUpdate = true;
+      starField.rotation.y = Math.sin(t * 0.15) * 0.18;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  }catch(err){
+    // Fallback cleanly if WebGL is unavailable
+  }
+}
+
+window.onload = () => {
+  initThreeScene();
+};
+</script>
+</body>
+</html>
